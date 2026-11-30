@@ -1,258 +1,252 @@
-'use strict';
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
 
-/* ---------- Content (edit here) ---------- */
-const GITHUB = 'https://github.com/dev-anshu11';
-const EMAIL = 'Anshumanmittal3@gmail.com';
-const FORM_ENDPOINT = 'https://formspree.io/f/mvkajqed';
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Anshuman Mittal | Data Analyst & Aspiring Data Scientist</title>
+  <meta name="description"
+    content="Portfolio of Anshuman Mittal, MCA student working with Excel, SQL and Python and building towards data analyst and data science (AI/ML) roles.">
+  <link rel="canonical" href="https://dev-anshu11.github.io/anshugportfolio/">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E📊%3C/text%3E%3C/svg%3E">
+  <meta name="author" content="Anshuman Mittal">
+  <meta name="theme-color" content="#14213d">
 
-const experience = [
-  { icon: 'fa-chart-simple', title: 'Data Analyst', time: '6 Months',
-    text: 'Developing skills in Excel, SQL, Python and data visualization through academic and personal projects.' },
-  { icon: 'fa-brain', title: 'Data Science (AI/ML)', time: 'Learning now',
-    text: 'Learning machine learning with Python, Pandas and scikit-learn, and building an ML capstone project.' },
-  { icon: 'fa-code', title: 'Frontend Development', time: '6 Months',
-    text: 'Building responsive, modern, user-friendly web experiences with HTML, CSS and JavaScript through personal and academic projects.' },
-  { icon: 'fa-warehouse', title: 'SAP', time: '1 Year',
-    text: 'Used SAP for logistics, warehousing, inventory and finance operations with third-party partners, and led a team to keep daily work on schedule.' },
-];
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Anshuman Mittal">
+  <meta property="og:title" content="Anshuman Mittal | Data Analyst & Aspiring Data Scientist">
+  <meta property="og:description" content="MCA student turning raw data into decisions with Excel, SQL and Python. Open to data analyst and data science roles.">
+  <meta property="og:url" content="https://dev-anshu11.github.io/anshugportfolio/">
+  <meta property="og:image" content="https://dev-anshu11.github.io/anshugportfolio/og-image.png">
+  <meta property="og:image:alt" content="Anshuman Mittal, Data Analyst and Aspiring Data Scientist">
 
-const skills = [
-  ['Excel', 85], ['SQL', 72], ['Python', 70], ['Pandas & NumPy', 65],
-  ['Machine Learning', 50], ['HTML5 & CSS3', 85], ['JavaScript', 75], ['SAP', 80],
-];
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Anshuman Mittal | Data Analyst & Aspiring Data Scientist">
+  <meta name="twitter:description" content="MCA student turning raw data into decisions with Excel, SQL and Python.">
+  <meta name="twitter:image" content="https://dev-anshu11.github.io/anshugportfolio/og-image.png">
 
-const tools = ['Excel', 'SQL', 'Python', 'Pandas', 'NumPy', 'scikit-learn', 'Power BI', 'Hadoop', 'Spark', 'HTML5', 'Tailwind CSS', 'JavaScript', 'SAP'];
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=DM+Sans:wght@400;500;600&display=swap"
+    rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: { display: ['"Bricolage Grotesque"', 'sans-serif'], sans: ['"DM Sans"', 'sans-serif'] },
+          colors: { paper: '#f4f6fb', ink: '#14213d', cobalt: '#2f5bea', amber: '#f2a900', night: '#0c1424' }
+        }
+      }
+    };
+  </script>
+  <script>try { if (localStorage.theme === 'dark') document.documentElement.classList.add('dark'); } catch (e) { }</script>
+  <style>
+    /* Small custom styles on top of Tailwind */
+    html { scroll-padding-top: 6rem; }
+    :focus-visible { outline: 3px solid #f2a900; outline-offset: 3px; }
+    .nav-link.active { color: #f2a900; }
+    .cursor::after { content: '|'; margin-left: 2px; animation: blink 1s steps(2) infinite; }
+    @keyframes blink { 50% { opacity: 0; } }
+    .spot { position: relative; overflow: hidden; }
+    .spot > * { position: relative; }
+    .spot::before { content: ''; position: absolute; inset: 0; pointer-events: none; opacity: 0; transition: opacity .3s;
+      background: radial-gradient(300px circle at var(--x, 50%) var(--y, 50%), rgba(47, 91, 234, .14), transparent 60%); }
+    .spot:hover::before { opacity: 1; }
+    .marquee { width: max-content; padding-right: 2.5rem; animation: scroll-x 35s linear infinite; }
+    @keyframes scroll-x { to { transform: translateX(-50%); } }
+    #tilt { transition: transform .15s ease-out; will-change: transform; }
+    .dashed { border-style: dashed; }
+    .dark .filter[aria-pressed="true"] { background: #f2a900; color: #14213d; border-color: #f2a900; }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      .marquee { animation: none; }
+      .cursor::after { animation: none; }
+    }
+  </style>
+</head>
 
-// tag is "Web" or "Data"
-const projects = [
-  { title: 'Customer Churn Prediction', tag: 'Data', text: 'Machine learning model that predicts which customers are likely to leave.', stack: ['Python', 'Pandas', 'scikit-learn'], link: GITHUB + '/Customer-Churn-Prediction' },
-  { title: 'Sales Dashboard', tag: 'Data', text: 'Excel and SQL dashboard summarising sales by region and month.', stack: ['Excel', 'SQL'], link: GITHUB },
-  { title: 'Portfolio Website', tag: 'Web', text: 'This responsive site built with Tailwind CSS and vanilla JS.', stack: ['HTML5', 'Tailwind', 'JS'], link: 'https://dev-anshu11.github.io/anshugportfolio/' },
-];
+<body class="bg-paper text-ink dark:bg-night dark:text-slate-100 font-sans antialiased transition-colors duration-300">
+  <div id="progress" class="fixed top-0 left-0 h-1 w-0 bg-amber z-[60]"></div>
 
-/* ---------- Helpers ---------- */
-const $ = (s, el = document) => el.querySelector(s);
-const $$ = (s, el = document) => [...el.querySelectorAll(s)];
-const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
-
-const toastEl = $('#toast');
-let toastTimer;
-function toast(msg) {
-  toastEl.textContent = msg;
-  toastEl.classList.remove('translate-y-24', 'opacity-0');
-  clearTimeout(toastTimer);
-  toastTimer = setTimeout(() => toastEl.classList.add('translate-y-24', 'opacity-0'), 2600);
-}
-
-/* ---------- Render sections ---------- */
-$('#marquee').innerHTML = [...tools, ...tools].map(t =>
-  `<span class="flex items-center gap-10">${t}<i class="fa-solid fa-asterisk text-amber text-sm"></i></span>`).join('');
-
-$('#exp-grid').innerHTML = experience.map(e => `
-  <article class="spot rounded-3xl border-2 border-ink/80 dark:border-slate-600 p-7 transition hover:-translate-y-1">
-    <i class="fa-solid ${e.icon} text-2xl text-cobalt dark:text-amber"></i>
-    <h3 class="font-display font-bold text-2xl mt-3">${e.title}</h3>
-    <p class="font-semibold text-amber">${e.time}</p>
-    <p class="mt-3 opacity-80 leading-relaxed">${e.text}</p>
-  </article>`).join('');
-
-$$('.spot').forEach(card => card.addEventListener('pointermove', e => {
-  const r = card.getBoundingClientRect();
-  card.style.setProperty('--x', (e.clientX - r.left) + 'px');
-  card.style.setProperty('--y', (e.clientY - r.top) + 'px');
-}));
-
-$('#skill-list').innerHTML = skills.map(([name, pct]) => `
-  <div class="skill">
-    <div class="flex justify-between mb-2 font-semibold"><span>${name}</span><span>${pct}%</span></div>
-    <div class="h-2.5 rounded-full bg-white/15" role="progressbar" aria-valuenow="${pct}" aria-valuemin="0" aria-valuemax="100" aria-label="${name}">
-      <div class="bar h-full rounded-full bg-amber" style="width:${reduceMotion ? pct + '%' : 0}" data-w="${pct}%"></div>
+  <!-- Header -->
+  <header
+    class="fixed top-4 inset-x-4 z-50 mx-auto max-w-5xl rounded-full bg-ink/90 dark:bg-slate-900/90 backdrop-blur text-white px-5 py-3 flex items-center justify-between shadow-lg">
+    <a href="#about" class="font-display font-bold text-lg whitespace-nowrap">Anshuman Mittal</a>
+    <nav aria-label="Main" class="hidden md:flex gap-8 text-sm">
+      <a class="nav-link hover:text-amber transition" href="#about">About</a>
+      <a class="nav-link hover:text-amber transition" href="#experience">Experience</a>
+      <a class="nav-link hover:text-amber transition" href="#skills">Skills</a>
+      <a class="nav-link hover:text-amber transition" href="#projects">Projects</a>
+      <a class="nav-link hover:text-amber transition" href="#contact">Contact</a>
+    </nav>
+    <div class="flex items-center gap-2">
+      <button id="theme-btn" aria-label="Toggle dark mode" class="size-9 rounded-full hover:bg-white/10"><i
+          class="fa-solid fa-moon dark:hidden"></i><i class="fa-solid fa-sun hidden dark:inline"></i></button>
+      <a id="gh-btn" href="https://github.com/dev-anshu11" target="_blank" rel="noopener"
+        class="hidden sm:inline-block rounded-full bg-amber text-ink font-semibold text-sm px-4 py-2 hover:scale-105 transition">Visit
+        GitHub</a>
+      <button id="menu-btn" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-nav"
+        class="md:hidden size-9 rounded-full hover:bg-white/10"><i class="fa-solid fa-bars"></i></button>
     </div>
-  </div>`).join('');
+    <nav id="mobile-nav" aria-label="Mobile"
+      class="hidden absolute top-full inset-x-0 mt-2 rounded-3xl bg-ink dark:bg-slate-900 p-4 text-center md:hidden">
+      <a class="block py-3" href="#about">About</a>
+      <a class="block py-3" href="#experience">Experience</a>
+      <a class="block py-3" href="#skills">Skills</a>
+      <a class="block py-3" href="#projects">Projects</a>
+      <a class="block py-3" href="#contact">Contact</a>
+    </nav>
+  </header>
 
-const tags = ['All', ...new Set(projects.map(p => p.tag))];
-$('#filters').innerHTML = tags.map((t, i) =>
-  `<button data-tag="${t}" aria-pressed="${i === 0}" class="filter rounded-full border-2 border-ink dark:border-slate-400 px-5 py-2 text-sm font-semibold transition">${t}</button>`).join('');
+  <main>
+    <!-- About -->
+    <section id="about" class="relative overflow-hidden min-h-[100svh] px-[8%] pt-32 pb-16 flex items-center">
+      <canvas id="net" class="absolute inset-0 size-full pointer-events-none" aria-hidden="true"></canvas>
+      <div class="relative mx-auto max-w-6xl w-full grid md:grid-cols-2 gap-12 items-center">
+        <div class="order-2 md:order-1 text-center md:text-left">
+          <span
+            class="inline-block rounded-full bg-cobalt/10 text-cobalt dark:bg-amber/20 dark:text-amber text-xs font-semibold px-3 py-1">Open
+            to data analyst and data science (AI/ML) roles</span>
+          <p class="mt-5 text-lg opacity-70">Hi, I'm</p>
+          <h1 class="font-display font-extrabold text-5xl sm:text-6xl lg:text-7xl leading-[1.05] mt-2">Anshuman Mittal
+          </h1>
+          <p class="mt-5 text-2xl sm:text-3xl font-display font-bold text-cobalt dark:text-amber h-10"><span id="typed"
+              class="cursor"></span></p>
+          <p class="mt-5 max-w-md md:mx-0 mx-auto opacity-80 leading-relaxed">MCA student who turns raw data into
+            decisions using Excel, SQL and Python, and builds clean, responsive interfaces. I'm now learning machine
+            learning to move into data science.</p>
+          <div class="mt-8 flex flex-wrap gap-3 justify-center md:justify-start">
+            <a id="cv-btn" href="cv.pdf" download
+              class="rounded-full bg-ink dark:bg-amber dark:text-ink text-white px-6 py-3 font-semibold hover:scale-105 transition">Download
+              CV</a>
+            <a href="https://cal.com/anshuman-mittal-zh8rse/15-minute-intro-call" target="_blank" rel="noopener"
+              class="rounded-full bg-cobalt text-white px-6 py-3 font-semibold hover:scale-105 transition">Book a
+              call</a>
+            <a href="#contact"
+              class="rounded-full border-2 border-ink dark:border-slate-300 px-6 py-3 font-semibold hover:bg-ink hover:text-white dark:hover:bg-slate-100 dark:hover:text-ink transition">Contact</a>
+          </div>
+          <div class="mt-8 flex gap-5 text-3xl justify-center md:justify-start">
+            <a id="gh-icon" href="https://github.com/dev-anshu11" target="_blank" rel="noopener" aria-label="GitHub"
+              class="hover:text-cobalt transition"><i class="fa-brands fa-github"></i></a>
+            <a href="https://www.linkedin.com/in/anshuman-mittal-8976a927a" target="_blank" rel="noopener"
+              aria-label="LinkedIn" class="hover:text-cobalt transition"><i class="fa-brands fa-linkedin"></i></a>
+          </div>
+        </div>
+        <div class="order-1 md:order-2 flex justify-center">
+          <div id="tilt" class="relative [transform-style:preserve-3d]">
+            <div class="absolute -inset-4 rounded-[2.5rem] bg-cobalt rotate-3"></div>
+            <div class="absolute -inset-4 rounded-[2.5rem] bg-amber -rotate-3 opacity-80"></div>
+            <img src="photo.webp" alt="Portrait of Anshuman Mittal" width="800" height="1000"
+              class="relative w-64 sm:w-80 lg:w-96 aspect-[4/5] object-cover object-top rounded-[2rem] bg-slate-200">
+          </div>
+        </div>
+      </div>
+    </section>
 
-function renderProjects(tag = 'All') {
-  const list = tag === 'All' ? projects : projects.filter(p => p.tag === tag);
-  $('#project-grid').innerHTML = list.map(p => `
-    <article class="rounded-3xl bg-white dark:bg-slate-800 p-6 shadow-sm flex flex-col transition hover:-translate-y-1 hover:shadow-lg">
-      <span class="self-start rounded-full bg-cobalt/10 text-cobalt dark:bg-amber/20 dark:text-amber text-xs font-semibold px-3 py-1">${p.tag}</span>
-      <h3 class="font-display font-bold text-xl mt-4">${p.title}</h3>
-      <p class="mt-2 opacity-80 flex-1">${p.text}</p>
-      <p class="mt-4 text-sm opacity-70">${p.stack.join(', ')}</p>
-      <a href="${p.link}" target="_blank" rel="noopener" class="mt-4 font-semibold text-cobalt dark:text-amber hover:underline">View project <i class="fa-solid fa-arrow-up-right-from-square text-xs"></i></a>
-    </article>`).join('');
-  $$('.filter').forEach(b => {
-    const on = b.dataset.tag === tag;
-    b.setAttribute('aria-pressed', on);
-    b.classList.toggle('bg-ink', on); b.classList.toggle('text-white', on);
-  });
-}
-$('#filters').addEventListener('click', e => {
-  const b = e.target.closest('.filter'); if (b) renderProjects(b.dataset.tag);
-});
-renderProjects();
+    <!-- Tools marquee -->
+    <div class="border-y border-ink/20 dark:border-white/10 py-4 overflow-hidden" aria-hidden="true">
+      <div id="marquee" class="marquee flex gap-10 whitespace-nowrap font-display font-bold text-xl"></div>
+    </div>
 
-/* ---------- Mobile menu ---------- */
-const menuBtn = $('#menu-btn'), mobileNav = $('#mobile-nav');
-function setMenu(open) {
-  mobileNav.classList.toggle('hidden', !open);
-  menuBtn.setAttribute('aria-expanded', open);
-  menuBtn.firstElementChild.className = open ? 'fa-solid fa-xmark' : 'fa-solid fa-bars';
-}
-menuBtn.addEventListener('click', () => setMenu(mobileNav.classList.contains('hidden')));
-mobileNav.addEventListener('click', e => { if (e.target.tagName === 'A') setMenu(false); });
-addEventListener('keydown', e => { if (e.key === 'Escape') setMenu(false); });
+    <!-- Experience -->
+    <section id="experience" class="px-[8%] py-24">
+      <div class="mx-auto max-w-6xl">
+        <h2 class="font-display font-extrabold text-4xl sm:text-5xl mb-12">Experience</h2>
+        <div class="grid md:grid-cols-2 gap-6" id="exp-grid"></div>
+      </div>
+    </section>
 
-/* ---------- Dark mode ---------- */
-$('#theme-btn').addEventListener('click', () => {
-  const dark = document.documentElement.classList.toggle('dark');
-  try { localStorage.theme = dark ? 'dark' : 'light'; } catch {}
-});
+    <!-- Skills -->
+    <section id="skills" class="px-[8%] py-24 bg-ink text-white">
+      <div class="mx-auto max-w-6xl">
+        <h2 class="font-display font-extrabold text-4xl sm:text-5xl mb-12">Skills</h2>
+        <div class="grid sm:grid-cols-2 gap-x-14 gap-y-7" id="skill-list"></div>
+      </div>
+    </section>
 
-/* ---------- Typing effect ---------- */
-const roles = ['Data Analyst', 'Aspiring Data Scientist', 'Frontend Developer'];
-const typed = $('#typed');
-if (reduceMotion) { typed.textContent = roles[0]; }
-else {
-  let r = 0, c = 0, del = false;
-  (function tick() {
-    const word = roles[r];
-    typed.textContent = word.slice(0, c);
-    if (!del && c === word.length) { del = true; return setTimeout(tick, 1400); }
-    if (del && c === 0) { del = false; r = (r + 1) % roles.length; }
-    c += del ? -1 : 1;
-    setTimeout(tick, del ? 40 : 90);
-  })();
-}
+    <!-- Projects -->
+    <section id="projects" class="px-[8%] py-24">
+      <div class="mx-auto max-w-6xl">
+        <h2 class="font-display font-extrabold text-4xl sm:text-5xl mb-8">Recent Projects</h2>
+        <div class="flex flex-wrap gap-2 mb-10" id="filters" role="group" aria-label="Filter projects"></div>
+        <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6" id="project-grid"></div>
+      </div>
+    </section>
 
-/* ---------- Portrait tilt ---------- */
-const tilt = $('#tilt');
-if (!reduceMotion && matchMedia('(pointer: fine)').matches) {
-  tilt.addEventListener('pointermove', e => {
-    const r = tilt.getBoundingClientRect();
-    const x = (e.clientX - r.left) / r.width - 0.5, y = (e.clientY - r.top) / r.height - 0.5;
-    tilt.style.transform = `perspective(800px) rotateY(${x * 10}deg) rotateX(${-y * 10}deg)`;
-  });
-  tilt.addEventListener('pointerleave', () => { tilt.style.transform = ''; });
-}
+    <!-- Posts & Capstone (placeholder for future work) -->
+    <section id="capstone" class="px-[8%] pb-24">
+      <div class="mx-auto max-w-6xl rounded-3xl border-2 border-ink/20 dark:border-white/10 dashed p-8 text-center">
+        <h2 class="font-display font-extrabold text-2xl sm:text-3xl mb-3">Posts &amp; Capstone</h2>
+        <p class="opacity-70 max-w-md mx-auto">I'm building my data science and ML capstone. Write-ups, posts and the
+          finished project will be added here soon.</p>
+      </div>
+    </section>
 
-/* ---------- Hero network background ---------- */
-(function network() {
-  const cv = $('#net'), ctx = cv.getContext('2d');
-  let w, h, pts = [];
-  function size() {
-    const dpr = Math.min(devicePixelRatio || 1, 2);
-    w = cv.offsetWidth; h = cv.offsetHeight;
-    cv.width = w * dpr; cv.height = h * dpr; ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-    const n = Math.round(Math.min(70, w * h / 18000));
-    pts = Array.from({ length: n }, () => ({ x: Math.random() * w, y: Math.random() * h, vx: (Math.random() - .5) * .3, vy: (Math.random() - .5) * .3 }));
-  }
-  function draw() {
-    ctx.clearRect(0, 0, w, h);
-    const dark = document.documentElement.classList.contains('dark');
-    const rgb = dark ? '242,169,0' : '47,91,234';
-    for (const p of pts) {
-      if (!reduceMotion) {
-        p.x += p.vx; p.y += p.vy;
-        if (p.x < 0 || p.x > w) p.vx *= -1;
-        if (p.y < 0 || p.y > h) p.vy *= -1;
-      }
-      ctx.fillStyle = `rgba(${rgb},.35)`;
-      ctx.beginPath(); ctx.arc(p.x, p.y, 2, 0, Math.PI * 2); ctx.fill();
-    }
-    for (let i = 0; i < pts.length; i++) for (let j = i + 1; j < pts.length; j++) {
-      const a = pts[i], b = pts[j], d = Math.hypot(a.x - b.x, a.y - b.y);
-      if (d < 120) {
-        ctx.strokeStyle = `rgba(${rgb},${.15 * (1 - d / 120)})`;
-        ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(b.x, b.y); ctx.stroke();
-      }
-    }
-    if (!reduceMotion) requestAnimationFrame(draw);
-  }
-  size(); draw();
-  addEventListener('resize', () => { size(); if (reduceMotion) draw(); });
-  $('#theme-btn').addEventListener('click', () => { if (reduceMotion) draw(); });
-})();
+    <!-- Contact -->
+    <section id="contact" class="px-[8%] py-24 bg-white dark:bg-slate-900/50">
+      <div class="mx-auto max-w-6xl grid md:grid-cols-2 gap-12">
+        <div>
+          <h2 class="font-display font-extrabold text-4xl sm:text-5xl mb-3">Contact Me</h2>
+          <p class="opacity-70 mb-8">Tell me about the role or project and I'll reply by email, or book a quick call.
+          </p>
+          <ul class="space-y-3">
+            <li class="rounded-2xl border-2 border-ink/20 dark:border-white/10 p-4 flex items-center gap-4">
+              <i class="fa-solid fa-envelope text-xl text-cobalt dark:text-amber"></i>
+              <a id="mail-link" href="#" class="flex-1 break-all hover:text-cobalt"><span id="mail-text"></span></a>
+              <button id="copy-mail" type="button" aria-label="Copy email address"
+                class="size-9 rounded-full hover:bg-white/10 hover:text-cobalt"><i class="fa-regular fa-copy"></i></button>
+            </li>
+            <li class="rounded-2xl border-2 border-ink/20 dark:border-white/10 p-4">
+              <a href="https://cal.com/anshuman-mittal-zh8rse/15-minute-intro-call" target="_blank" rel="noopener"
+                class="flex items-center gap-4 hover:text-cobalt"><i
+                  class="fa-regular fa-calendar text-xl text-cobalt dark:text-amber"></i>Book a 15-minute call</a>
+            </li>
+            <li class="rounded-2xl border-2 border-ink/20 dark:border-white/10 p-4">
+              <a href="https://www.linkedin.com/in/anshuman-mittal-8976a927a" target="_blank" rel="noopener"
+                class="flex items-center gap-4 hover:text-cobalt"><i
+                  class="fa-brands fa-linkedin text-xl text-cobalt dark:text-amber"></i>LinkedIn</a>
+            </li>
+          </ul>
+        </div>
+        <form class="space-y-5" id="contact-form" method="POST" action="https://formspree.io/f/mvkajqed" novalidate>
+          <p class="hidden"><label>Leave this empty: <input name="_gotcha" tabindex="-1" autocomplete="off"></label></p>
+          <div>
+            <label for="name" class="block font-semibold mb-1">Name</label>
+            <input id="name" name="name" type="text" maxlength="100" autocomplete="name"
+              class="w-full rounded-2xl border-2 border-slate-300 dark:border-slate-600 bg-transparent px-4 py-3 focus:border-cobalt">
+            <p class="err text-sm text-red-600 mt-1 hidden" data-for="name"></p>
+          </div>
+          <div>
+            <label for="email" class="block font-semibold mb-1">Email</label>
+            <input id="email" name="email" type="email" maxlength="150" autocomplete="email" placeholder="name@example.com"
+              class="w-full rounded-2xl border-2 border-slate-300 dark:border-slate-600 bg-transparent px-4 py-3 focus:border-cobalt">
+            <p class="err text-sm text-red-600 mt-1 hidden" data-for="email"></p>
+          </div>
+          <div>
+            <label for="message" class="block font-semibold mb-1">Message</label>
+            <textarea id="message" name="message" rows="4" maxlength="2000"
+              class="w-full rounded-2xl border-2 border-slate-300 dark:border-slate-600 bg-transparent px-4 py-3 focus:border-cobalt"></textarea>
+            <p class="err text-sm text-red-600 mt-1 hidden" data-for="message"></p>
+          </div>
+          <button id="send" type="submit"
+            class="rounded-full bg-cobalt text-white px-8 py-3 font-semibold hover:scale-105 transition disabled:opacity-60">Send
+            message</button>
+          <p id="form-status" role="status" class="text-sm font-medium"></p>
+        </form>
+      </div>
+    </section>
+  </main>
 
-/* ---------- Scroll: progress, back-to-top, active link ---------- */
-const progress = $('#progress'), toTop = $('#to-top');
-addEventListener('scroll', () => {
-  const max = document.documentElement.scrollHeight - innerHeight;
-  progress.style.width = (max > 0 ? scrollY / max * 100 : 0) + '%';
-  const show = scrollY > 600;
-  toTop.classList.toggle('opacity-0', !show);
-  toTop.classList.toggle('pointer-events-none', !show);
-}, { passive: true });
-toTop.addEventListener('click', () => scrollTo({ top: 0, behavior: reduceMotion ? 'auto' : 'smooth' }));
-
-const spy = new IntersectionObserver(entries => entries.forEach(en => {
-  if (en.isIntersecting) $$('.nav-link').forEach(a => a.classList.toggle('active', a.hash === '#' + en.target.id));
-}), { rootMargin: '-45% 0px -50% 0px' });
-$$('main section').forEach(s => spy.observe(s));
-
-/* ---------- Skill bars ---------- */
-const io = new IntersectionObserver(entries => entries.forEach(en => {
-  if (!en.isIntersecting) return;
-  const bar = $('.bar', en.target);
-  bar.style.cssText = `width:${bar.dataset.w};transition:width 1s ease`;
-  io.unobserve(en.target);
-}), { threshold: 0.3 });
-if (!reduceMotion) $$('.skill').forEach(el => io.observe(el));
-
-/* ---------- Email link + copy ---------- */
-$('#mail-link').href = 'mailto:' + EMAIL;
-$('#mail-text').textContent = EMAIL;
-$('#copy-mail').addEventListener('click', async () => {
-  try { await navigator.clipboard.writeText(EMAIL); toast('Email address copied'); }
-  catch { toast(EMAIL); }
-});
-
-/* ---------- Contact form (validation + Formspree) ---------- */
-const form = $('#contact-form'), status = $('#form-status'), send = $('#send');
-const fields = $$('#name, #email, #message', form);
-const rules = {
-  name: v => (v.trim().length >= 2 && v.length <= 100) || 'Enter your name (2 to 100 characters).',
-  email: v => (/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v) && v.length <= 150) || 'Enter a valid email like name@example.com.',
-  message: v => (v.trim().length >= 10 && v.length <= 2000) || 'Write 10 to 2000 characters.',
-};
-function check(field) {
-  const res = rules[field.name](field.value);
-  const err = $(`.err[data-for="${field.name}"]`);
-  err.textContent = res === true ? '' : res;
-  err.classList.toggle('hidden', res === true);
-  field.setAttribute('aria-invalid', res !== true);
-  return res === true;
-}
-fields.forEach(f => f.addEventListener('blur', () => check(f)));
-form.addEventListener('submit', async e => {
-  e.preventDefault();
-  if (send.disabled) return;
-  if (!fields.map(check).every(Boolean)) {
-    status.textContent = 'Fix the highlighted fields and send again.';
-    status.className = 'text-sm font-medium text-red-600';
-    return;
-  }
-  send.disabled = true; send.textContent = 'Sending…';
-  try {
-    const res = await fetch(FORM_ENDPOINT, {
-      method: 'POST',
-      headers: { 'Accept': 'application/json' },
-      body: new FormData(form),
-    });
-    if (!res.ok) throw new Error(res.status);
-    form.reset();
-    status.textContent = "Thanks, your message was sent. I'll reply by email.";
-    status.className = 'text-sm font-medium text-green-600';
-    toast('Message sent');
-  } catch {
-    status.textContent = `Something went wrong. Email me at ${EMAIL} instead.`;
-    status.className = 'text-sm font-medium text-red-600';
-  } finally {
-    send.disabled = false; send.textContent = 'Send message';
-  }
-});
-
-$('#year').textContent = new Date().getFullYear();
+  <footer class="px-[8%] py-12 text-center">
+    <ul class="flex flex-wrap justify-center gap-8 font-semibold">
+      <li><a href="#about" class="hover:text-cobalt">About</a></li>
+      <li><a href="#experience" class="hover:text-cobalt">Experience</a></li>
+      <li><a href="#projects" class="hover:text-cobalt">Projects</a></li>
+      <li><a href="#contact" class="hover:text-cobalt">Contact Me</a></li>
+    </ul>
+    <p class="mt-6 text-sm opacity-70">&copy; <span id="year"></span> Anshuman Mittal. All rights reserved.</p>
+  </footer>
