@@ -3,7 +3,7 @@
 /* ---------- Content (edit here) ---------- */
 const GITHUB = 'https://github.com/dev-anshu11';
 const EMAIL = 'Anshumanmittal3@gmail.com';
-
+const FORM_ENDPOINT = 'https://formspree.io/f/mvkajqed';
 const experience = [
   { icon: 'fa-chart-simple', title: 'Data Analyst', time: '6 Months',
     text: 'Developing skills in Excel, SQL, Python and data visualization through academic and personal projects.' },
@@ -213,9 +213,9 @@ $('#copy-mail').addEventListener('click', async () => {
 const form = $('#contact-form'), status = $('#form-status'), send = $('#send');
 const fields = $$('#name, #email, #message', form);
 const rules = {
-  name: v => v.trim().length >= 2 || 'Enter your name.',
-  email: v => /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v) || 'Enter a valid email like name@example.com.',
-  message: v => v.trim().length >= 10 || 'Write at least 10 characters.',
+  name: v => (v.trim().length >= 2 && v.length <= 100) || 'Enter your name (2 to 100 characters).',
+  email: v => (/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v) && v.length <= 150) || 'Enter a valid email like name@example.com.',
+  message: v => (v.trim().length >= 10 && v.length <= 2000) || 'Write 10 to 2000 characters.',
 };
 function check(field) {
   const res = rules[field.name](field.value);
@@ -235,11 +235,11 @@ form.addEventListener('submit', async e => {
   }
   send.disabled = true; send.textContent = 'Sending…';
   try {
-    const res = await fetch('/', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
-      body: new URLSearchParams(new FormData(form)).toString(),
-    });
+    const res = await fetch const res = await fetch(FORM_ENDPOINT, {
+  method: 'POST',
+  headers: { 'Accept': 'application/json' },
+  body: new FormData(form),
+});  
     if (!res.ok) throw new Error(res.status);
     form.reset();
     status.textContent = "Thanks, your message was sent. I'll reply by email.";
