@@ -4,6 +4,7 @@
 const GITHUB = 'https://github.com/dev-anshu11';
 const EMAIL = 'Anshumanmittal3@gmail.com';
 const FORM_ENDPOINT = 'https://formspree.io/f/mvkajqed';
+
 const experience = [
   { icon: 'fa-chart-simple', title: 'Data Analyst', time: '6 Months',
     text: 'Developing skills in Excel, SQL, Python and data visualization through academic and personal projects.' },
@@ -26,7 +27,7 @@ const tools = ['Excel', 'SQL', 'Python', 'Pandas', 'NumPy', 'scikit-learn', 'Pow
 const projects = [
   { title: 'Customer Churn Prediction', tag: 'Data', text: 'Machine learning model that predicts which customers are likely to leave.', stack: ['Python', 'Pandas', 'scikit-learn'], link: GITHUB + '/Customer-Churn-Prediction' },
   { title: 'Sales Dashboard', tag: 'Data', text: 'Excel and SQL dashboard summarising sales by region and month.', stack: ['Excel', 'SQL'], link: GITHUB },
-  { title: 'Portfolio Website', tag: 'Web', text: 'This responsive site built with Tailwind CSS and vanilla JS.', stack: ['HTML5', 'Tailwind', 'JS'], link: 'https://anshugportfolio.netlify.app/' },
+  { title: 'Portfolio Website', tag: 'Web', text: 'This responsive site built with Tailwind CSS and vanilla JS.', stack: ['HTML5', 'Tailwind', 'JS'], link: 'https://dev-anshu11.github.io/anshugportfolio/' },
 ];
 
 /* ---------- Helpers ---------- */
@@ -209,7 +210,7 @@ $('#copy-mail').addEventListener('click', async () => {
   catch { toast(EMAIL); }
 });
 
-/* ---------- Contact form (validation + Netlify Forms) ---------- */
+/* ---------- Contact form (validation + Formspree) ---------- */
 const form = $('#contact-form'), status = $('#form-status'), send = $('#send');
 const fields = $$('#name, #email, #message', form);
 const rules = {
@@ -228,6 +229,7 @@ function check(field) {
 fields.forEach(f => f.addEventListener('blur', () => check(f)));
 form.addEventListener('submit', async e => {
   e.preventDefault();
+  if (send.disabled) return;
   if (!fields.map(check).every(Boolean)) {
     status.textContent = 'Fix the highlighted fields and send again.';
     status.className = 'text-sm font-medium text-red-600';
@@ -235,11 +237,11 @@ form.addEventListener('submit', async e => {
   }
   send.disabled = true; send.textContent = 'Sending…';
   try {
-    const res = await fetch const res = await fetch(FORM_ENDPOINT, {
-  method: 'POST',
-  headers: { 'Accept': 'application/json' },
-  body: new FormData(form),
-});  
+    const res = await fetch(FORM_ENDPOINT, {
+      method: 'POST',
+      headers: { 'Accept': 'application/json' },
+      body: new FormData(form),
+    });
     if (!res.ok) throw new Error(res.status);
     form.reset();
     status.textContent = "Thanks, your message was sent. I'll reply by email.";
