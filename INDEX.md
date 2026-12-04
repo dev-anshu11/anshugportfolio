@@ -7,7 +7,6 @@
 | README | https://github.com/dev-anshu11/anshugportfolio/blob/main/README.md |
 | Retrospective | https://github.com/dev-anshu11/anshugportfolio/blob/main/RETROSPECTIVE.md |
 | Build write-up | https://github.com/dev-anshu11/anshugportfolio/blob/main/BUILD_WRITEUP.md |
-| Demo video (3 to 5 min) | PASTE YOUR YOUTUBE LINK HERE |
 | Build-in-public post | PASTE YOUR LINKEDIN POST LINK HERE |
 | Analytics (Week 9 screenshot) | add the screenshot to the repo and link it here |
 | Share preview (Week 9 screenshot) | add the screenshot to the repo and link it here |
