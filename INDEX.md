@@ -7,7 +7,7 @@
 | README | https://github.com/dev-anshu11/anshugportfolio/blob/main/README.md |
 | Retrospective | https://github.com/dev-anshu11/anshugportfolio/blob/main/RETROSPECTIVE.md |
 | Build write-up | https://github.com/dev-anshu11/anshugportfolio/blob/main/BUILD_WRITEUP.md |
-| Build-in-public post | PASTE YOUR LINKEDIN POST LINK HERE |
+| Build-in-public post |[ PASTE YOUR LINKEDIN POST LINK HE](https://lnkd.in/p/gbmpZkTW)|
 | Analytics (Week 9 screenshot) | add the screenshot to the repo and link it here |
 | Share preview (Week 9 screenshot) | add the screenshot to the repo and link it here |
 | Fly Rank ML notebooks and Week 7 playbook | https://github.com/dev-anshu11/flyrank-ml-internship |
