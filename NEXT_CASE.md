@@ -23,8 +23,8 @@ Rule for every case: it must include **one real number and one real limitation**
 **Case 2: Fly Rank content refresh queue (machine learning internship).**
 
 - **Problem:** Fly Rank manages thousands of web pages, and a human reviewer can only look at a few each week. Which stale pages with real traffic should they look at first?
-- **What I did:** Built a rule-based ranked queue on 30,000 pages: pages not updated in 91+ days with at least 100 impressions in the last 30 days, ranked by impressions. Added reason codes, an archetype for each page, human-review rules and a list of things that must never be automated.
-- **What came of it:** Of the 30,000 pages, 7,025 were queued. Pages that were stale trended down 9.6 points more often than recently updated ones. But the top 50 queued pages trended down 46% of the time against a 54.2% base rate (a 0.85x lift, in-sample), so the queue triages by traffic at stake, and it does not predict decline.
+- **What I did:** Built a rule-based ranked queue on 30,000 pages: pages not updated in 91+ days with at least 100 impressions in the previous 30 days, ranked by those impressions. Added reason codes, an archetype for each page, human-review rules and a list of things that must never be automated.
+- **What came of it:** Of the 30,000 pages, 7,025 were queued. Pages that were stale trended down 9.6 points more often than recently updated ones. But the top 50 queued pages declined 46% of the time against 62.9% across all queued pages (a 0.73x lift, in-sample, AUC 0.45), so the rule triages by traffic at stake and does not predict decline. A small model reached an AUC of 0.59, a modest gain.
 - **Limitation I will state on the page:** the check is in-sample, only two signals are used, and no expert has reviewed the list yet.
 
 Before publishing: I will ask my Fly Rank mentor whether sharing these aggregate numbers publicly is fine.
