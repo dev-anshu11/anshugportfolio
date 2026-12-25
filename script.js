@@ -25,7 +25,22 @@ const tools = ['Excel', 'SQL', 'Python', 'Pandas', 'NumPy', 'scikit-learn', 'Pow
 
 // tag is "Web" or "Data"
 const projects = [
-  { title: 'Customer Churn Prediction', tag: 'Data', text: 'Machine learning model that predicts which customers are likely to leave.', stack: ['Python', 'Pandas', 'scikit-learn'], link: GITHUB + '/Customer-Churn-Prediction' },
+  {
+    title: 'Customer Churn Prediction',
+    tag: 'Data',
+    text: 'A customer-retention classification case study using the public IBM Telco sample.',
+    stack: ['Python', 'Pandas', 'scikit-learn'],
+    link: 'https://github.com/dev-anshu11/Customer-Churn-Prediction',
+    notebook: 'https://github.com/dev-anshu11/Customer-Churn-Prediction/blob/main/customer_churn_prediction_.ipynb',
+    featured: true,
+    caseStudy: {
+      problem: 'A retention team needs to identify customers who may cancel so it can prioritize outreach before they leave.',
+      did: 'Analyzed 7,043 customers across 21 columns. Cleaned 11 blank TotalCharges entries (all belonged to tenure-0 customers), engineered average monthly charges and service-count features, encoded categories, and compared Logistic Regression with Random Forest. Used a stratified 80/20 split, class weights and 5-fold cross-validation on training data; scaling stayed inside the Logistic Regression pipeline.',
+      outcome: 'On 1,409 held-out customers, Logistic Regression achieved 74.0% accuracy, 78.6% recall, 50.6% precision and 0.842 ROC-AUC. Random Forest achieved 76.1% accuracy, 77.8% recall, 53.4% precision and 0.844 ROC-AUC. Logistic Regression identified 294 of 374 churners (three more than Random Forest), so I selected it for its interpretability and near-equal ROC-AUC.',
+      insight: 'Month-to-month customers had 42.7% churn, compared with 11.3% for one-year and 2.8% for two-year contracts. These are associations in this dataset, not proof of cause.',
+      limitation: '287 of the 581 customers flagged by Logistic Regression stayed. Contact costs and the effect of retention outreach were not tested; the 0.5 threshold was not tuned, and results come from one held-out split of a public sample.'
+    }
+  },
   { title: 'Sales Dashboard', tag: 'Data', text: 'Excel and SQL dashboard summarising sales by region and month.', stack: ['Excel', 'SQL'], link: GITHUB },
   { title: 'Portfolio Website', tag: 'Web', text: 'This responsive site built with Tailwind CSS and vanilla JS.', stack: ['HTML5', 'Tailwind', 'JS'], link: 'https://dev-anshu11.github.io/anshugportfolio/' },
 ];
@@ -77,12 +92,33 @@ $('#filters').innerHTML = tags.map((t, i) =>
 function renderProjects(tag = 'All') {
   const list = tag === 'All' ? projects : projects.filter(p => p.tag === tag);
   $('#project-grid').innerHTML = list.map(p => `
-    <article class="rounded-3xl bg-white dark:bg-slate-800 p-6 shadow-sm flex flex-col transition hover:-translate-y-1 hover:shadow-lg">
+    <article class="rounded-3xl bg-white dark:bg-slate-800 p-6 shadow-sm flex flex-col transition hover:-translate-y-1 hover:shadow-lg ${p.featured ? 'sm:col-span-2 lg:col-span-3' : ''}">
       <span class="self-start rounded-full bg-cobalt/10 text-cobalt dark:bg-amber/20 dark:text-amber text-xs font-semibold px-3 py-1">${p.tag}</span>
       <h3 class="font-display font-bold text-xl mt-4">${p.title}</h3>
-      <p class="mt-2 opacity-80 flex-1">${p.text}</p>
+      <p class="mt-2 opacity-80">${p.text}</p>
       <p class="mt-4 text-sm opacity-70">${p.stack.join(', ')}</p>
-      <a href="${p.link}" target="_blank" rel="noopener" class="mt-4 font-semibold text-cobalt dark:text-amber hover:underline">View project <i class="fa-solid fa-arrow-up-right-from-square text-xs"></i></a>
+      ${p.caseStudy ? `
+        <div class="mt-6 grid md:grid-cols-3 gap-4 text-sm leading-relaxed">
+          <section class="rounded-2xl bg-paper dark:bg-slate-900/70 p-4">
+            <h4 class="font-display font-bold text-base mb-2">1. The problem</h4>
+            <p class="opacity-80">${p.caseStudy.problem}</p>
+          </section>
+          <section class="rounded-2xl bg-paper dark:bg-slate-900/70 p-4">
+            <h4 class="font-display font-bold text-base mb-2">2. What I did</h4>
+            <p class="opacity-80">${p.caseStudy.did}</p>
+          </section>
+          <section class="rounded-2xl bg-paper dark:bg-slate-900/70 p-4">
+            <h4 class="font-display font-bold text-base mb-2">3. What came of it</h4>
+            <p class="opacity-80">${p.caseStudy.outcome}</p>
+            <p class="mt-3 opacity-80"><strong>Dataset insight:</strong> ${p.caseStudy.insight}</p>
+          </section>
+        </div>
+        <p class="mt-4 rounded-2xl border border-amber/40 p-4 text-sm leading-relaxed"><strong>Limitations:</strong> ${p.caseStudy.limitation}</p>
+      ` : ''}
+      <div class="mt-5 flex flex-wrap gap-x-5 gap-y-2">
+        <a href="${p.link}" target="_blank" rel="noopener" class="font-semibold text-cobalt dark:text-amber hover:underline">View project <i class="fa-solid fa-arrow-up-right-from-square text-xs"></i></a>
+        ${p.notebook ? `<a href="${p.notebook}" target="_blank" rel="noopener" class="font-semibold text-cobalt dark:text-amber hover:underline">Open notebook <i class="fa-solid fa-arrow-up-right-from-square text-xs"></i></a>` : ''}
+      </div>
     </article>`).join('');
   $$('.filter').forEach(b => {
     const on = b.dataset.tag === tag;
